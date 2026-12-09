@@ -1,0 +1,530 @@
+
+/* =================================
+   DREAM+ - ESTILO PRINCIPAL
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #080e1b;
+    color: #ffffff;
+    font-family: 'Montserrat', sans-serif;
+    overflow-x: hidden;
+}
+
+/* CABEÇALHO */
+
+.header {
+    width: 100%;
+    height: 85px;
+    padding: 0 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(5, 12, 27, 0.96);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+
+.logo {
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: -2px;
+    color: white;
+}
+
+.logo span {
+    color: #36baff;
+}
+
+.menu {
+    display: flex;
+    gap: 30px;
+}
+
+.menu a {
+    color: #c6cfdd;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.menu a:hover {
+    color: #36baff;
+}
+
+.perfil {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 12px;
+    color: #c6cfdd;
+}
+
+.avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #0879d9, #43c8ff);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    color: white;
+}
+
+/* BANNER */
+
+.hero {
+    min-height: 580px;
+    display: flex;
+    align-items: center;
+    padding: 60px 8%;
+    background:
+        linear-gradient(90deg, #080e1b 5%, rgba(8,14,27,0.85) 38%, rgba(8,14,27,0.1) 100%),
+        linear-gradient(0deg, #080e1b 0%, transparent 35%),
+        url("https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=2000&q=90");
+
+    background-size: cover;
+    background-position: center;
+}
+
+.hero-content {
+    max-width: 550px;
+    animation: aparecer 1s ease;
+}
+
+.destaque {
+    color: #40bfff;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 4px;
+}
+
+.hero h1 {
+    font-size: clamp(36px, 5vw, 65px);
+    line-height: 1.15;
+    margin: 22px 0;
+    font-weight: 800;
+}
+
+.hero p {
+    color: #d0d8e5;
+    line-height: 1.8;
+    font-size: 15px;
+    max-width: 450px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+    margin-top: 30px;
+    flex-wrap: wrap;
+}
+
+.hero-buttons button {
+    padding: 15px 25px;
+    border: none;
+    border-radius: 6px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-assistir {
+    background: #ffffff;
+    color: #071426;
+}
+
+.btn-assistir:hover {
+    background: #36baff;
+    color: white;
+    transform: scale(1.04);
+}
+
+.btn-info {
+    background: rgba(255,255,255,0.15);
+    color: white;
+    backdrop-filter: blur(10px);
+}
+
+.btn-info:hover {
+    background: rgba(255,255,255,0.3);
+}
+
+/* MARCAS */
+
+.marcas {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 18px;
+    padding: 35px 6%;
+}
+
+.marca {
+    min-height: 100px;
+    border: 1px solid #27364e;
+    background: linear-gradient(145deg, #17263c, #0c1526);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    transition: 0.35s;
+    cursor: pointer;
+}
+
+.marca:hover {
+    transform: scale(1.06);
+    border-color: #36baff;
+    box-shadow: 0 0 25px rgba(54,186,255,0.18);
+}
+
+.disney { color: #45baff; }
+.pixar { color: #ffffff; }
+.marvel { color: #ff4545; }
+.starwars { color: #ffe38b; }
+.natgeo { color: #f6d44a; }
+
+/* CATÁLOGO */
+
+.catalogo {
+    padding: 30px 6%;
+}
+
+.catalogo h2 {
+    font-size: 23px;
+    margin-bottom: 25px;
+    font-weight: 700;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.filme-card {
+    position: relative;
+    height: 270px;
+    border-radius: 12px;
+    overflow: hidden;
+    background-size: cover;
+    background-position: center;
+    cursor: pointer;
+    transition: transform 0.35s, box-shadow 0.35s;
+}
+
+.filme-card:hover {
+    transform: scale(1.06);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.5);
+    z-index: 2;
+}
+
+.card-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        0deg,
+        rgba(3,8,18,0.98),
+        rgba(3,8,18,0.05) 80%
+    );
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 16px;
+}
+
+.card-overlay h3 {
+    font-size: 15px;
+    margin-bottom: 7px;
+}
+
+.card-overlay p {
+    font-size: 11px;
+    color: #c4ccda;
+    margin-bottom: 12px;
+}
+
+.card-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.card-actions button {
+    border: none;
+    border-radius: 5px;
+    padding: 8px 11px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.card-info {
+    background: white;
+    color: #071426;
+}
+
+.card-fav {
+    background: rgba(255,255,255,0.2);
+    color: white;
+}
+
+/* MODAL */
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.85);
+    z-index: 300;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.modal.ativo {
+    display: flex;
+}
+
+.modal-content {
+    position: relative;
+    width: 100%;
+    max-width: 500px;
+    padding: 45px 30px;
+    border-radius: 15px;
+    background: #14243b;
+    border: 1px solid #31506c;
+}
+
+.modal-content h2 {
+    margin-bottom: 18px;
+}
+
+.modal-content p {
+    color: #c5d0df;
+    line-height: 1.8;
+}
+
+.fechar {
+    position: absolute;
+    top: 15px;
+    right: 18px;
+    border: none;
+    background: none;
+    color: white;
+    font-size: 23px;
+    cursor: pointer;
+}
+
+/* RODAPÉ */
+
+footer {
+    text-align: center;
+    padding: 55px 20px;
+    background: #050a14;
+    margin-top: 60px;
+}
+
+footer .logo {
+    margin-bottom: 12px;
+}
+
+footer p {
+    color: #a9b5c7;
+    font-size: 13px;
+    margin: 10px;
+}
+
+.copyright {
+    font-size: 11px;
+    margin-top: 25px;
+}
+
+/* ANIMAÇÃO */
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 1000px) {
+
+    .cards {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .menu {
+        gap: 15px;
+    }
+}
+
+@media (max-width: 650px) {
+
+    .header {
+        height: auto;
+        min-height: 75px;
+        padding: 15px 5%;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .logo {
+        font-size: 27px;
+    }
+
+    .menu {
+        order: 3;
+        width: 100%;
+        overflow-x: auto;
+        padding-bottom: 5px;
+    }
+
+    .menu a {
+        white-space: nowrap;
+    }
+
+    .perfil span {
+        display: none;
+    }
+
+    .hero {
+        min-height: 480px;
+        padding: 45px 6%;
+        background-position: 60% center;
+    }
+
+    .hero h1 {
+        font-size: 38px;
+    }
+
+    .marcas {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .marca:last-child {
+        grid-column: span 2;
+    }
+
+    .cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .filme-card {
+        height: 230px;
+    }
+
+    .catalogo {
+        padding: 25px 5%;
+    }
+}
+
+@media (max-width: 360px) {
+    .cards {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* PESQUISA */
+
+.busca-container {
+    padding: 35px 6% 15px;
+}
+
+.busca-container h2 {
+    font-size: 23px;
+    margin-bottom: 20px;
+}
+
+#campoBusca {
+    width: 100%;
+    max-width: 550px;
+    padding: 16px 20px;
+    background: #14243b;
+    border: 1px solid #294563;
+    border-radius: 8px;
+    outline: none;
+    color: white;
+    font-family: inherit;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+#campoBusca:focus {
+    border-color: #36baff;
+    box-shadow: 0 0 15px rgba(54,186,255,0.15);
+}
+
+#campoBusca::placeholder {
+    color: #9baabe;
+}
+
+.filtros {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.filtro {
+    padding: 10px 17px;
+    border: 1px solid #294563;
+    border-radius: 20px;
+    background: #14243b;
+    color: #cbd6e5;
+    cursor: pointer;
+    transition: 0.3s;
+    font-family: inherit;
+}
+
+.filtro:hover,
+.filtro.ativo {
+    background: #36baff;
+    color: #071426;
+    border-color: #36baff;
+}
+
+#mensagemBusca {
+    color: #aebbd0;
+    font-size: 13px;
+    margin-top: 15px;
+}
+
+@media (max-width: 600px) {
+    .busca-container {
+        padding: 25px 5%;
+    }
+
+    .filtros {
+        gap: 8px;
+    }
+
+    .filtro {
+        font-size: 11px;
+        padding: 9px 12px;
+    }
+}

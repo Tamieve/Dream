@@ -1,0 +1,177 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dream+ | Filmes e Séries</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- CABEÇALHO -->
+
+    <header class="header">
+
+        <div class="logo">dream<span>+</span></div>
+
+        <nav class="menu">
+            <a href="#inicio">Início</a>
+            <a href="#filmes">Filmes</a>
+            <a href="#series">Séries</a>
+            <a href="#marcas">Categorias</a>
+            <a href="#minha-lista">Minha lista</a>
+        </nav>
+
+        <div class="perfil">
+            <span>Olá, visitante</span>
+            <div class="avatar">D</div>
+        </div>
+
+    </header>
+
+    <!-- BANNER PRINCIPAL -->
+
+    <main>
+
+        <section class="hero" id="inicio">
+
+            <div class="hero-content">
+
+                <span class="destaque">EXCLUSIVO DREAM+</span>
+
+                <h1>O universo da magia começa aqui.</h1>
+
+                <p>
+                    Aventuras extraordinárias, histórias inesquecíveis
+                    e personagens que conquistam gerações.
+                </p>
+
+                <div class="hero-buttons">
+
+                    <button class="btn-assistir" id="assistirDestaque">
+                        ▶ Assistir agora
+                    </button>
+
+                    <button class="btn-info" id="infoDestaque">
+                        ⓘ Mais informações
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- MARCAS -->
+
+        <section class="marcas" id="marcas">
+
+            <div class="marca disney">DISNEY</div>
+            <div class="marca pixar">PIXAR</div>
+            <div class="marca marvel">MARVEL</div>
+            <div class="marca starwars">STAR WARS</div>
+            <div class="marca natgeo">NAT GEO</div>
+
+        </section>
+
+        <!-- FILMES -->
+
+        <section class="catalogo" id="filmes">
+
+            <h2>Filmes em destaque</h2>
+
+            <div class="cards" id="listaFilmes"></div>
+
+        </section>
+
+
+<!-- PESQUISA E FILTROS -->
+
+<section class="busca-container">
+
+    <h2>Explore seu universo</h2>
+
+    <input
+        type="text"
+        id="campoBusca"
+        placeholder="🔎 Pesquise filmes e séries..."
+    >
+
+    <div class="filtros">
+        <button class="filtro ativo" data-categoria="Todos">Todos</button>
+        <button class="filtro" data-categoria="Fantasia">Fantasia</button>
+        <button class="filtro" data-categoria="Aventura">Aventura</button>
+        <button class="filtro" data-categoria="Ficção científica">Ficção científica</button>
+        <button class="filtro" data-categoria="Documentário">Documentário</button>
+    </div>
+
+    <p id="mensagemBusca"></p>
+
+</section>
+
+
+        <!-- SÉRIES -->
+
+        <section class="catalogo" id="series">
+
+            <h2>Séries populares</h2>
+
+            <div class="cards" id="listaSeries"></div>
+
+        </section>
+
+        <!-- MINHA LISTA -->
+
+        <section class="catalogo" id="minha-lista">
+
+            <h2>Minha lista ❤️</h2>
+
+            <div class="cards" id="listaFavoritos"></div>
+
+        </section>
+
+    </main>
+
+    <!-- RODAPÉ -->
+
+    <footer>
+
+        <div class="logo">dream<span>+</span></div>
+
+        <p>Seu universo de entretenimento.</p>
+
+        <p class="copyright">
+            © 2026 Dream+ | Projeto desenvolvido para portfólio.
+        </p>
+
+    </footer>
+
+    <!-- MODAL -->
+
+    <div class="modal" id="modal">
+
+        <div class="modal-content">
+
+            <button class="fechar" id="fecharModal">✕</button>
+
+            <h2 id="modalTitulo"></h2>
+
+            <p id="modalDescricao"></p>
+
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
